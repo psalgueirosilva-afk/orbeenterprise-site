@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050B18">
+<title>Orbe Enterprise · Assinatura</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xNjIgLTE2MiAzMjQgMzI0IiA+PHJlY3QgeD0iLTE2MiIgeT0iLTE2MiIgd2lkdGg9IjMyNCIgaGVpZ2h0PSIzMjQiIGZpbGw9IiMwQTE4MzAiLz48Y2lyY2xlIGN4PSItMTgiIGN5PSIxOCIgcj0iNzYiIGZpbGw9IiNGRkZGRkYiLz48cGF0aCBmaWxsPSIjMkI1QkZGIiBkPSJNLTk0LjgwIC0zMS44MkExMDAgMTAwIDAgMSAxIDMxLjgyIDk0LjgwQTkxIDkxIDAgMSAwIC05NC44MCAtMzEuODJaIi8+PC9zdmc+">
+<style>
+@font-face{font-family:Inter;src:url(../inter.woff2) format("woff2");font-weight:100 900}
+:root{--bg:#050B18;--n:#0A1830;--c:#2B5BFF;--c2:#6E8BFF;--cy:#3FD0FF;--k:#8C9AB8;--s:#B9C4DA;--line:rgba(140,170,255,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font-family:Inter,system-ui,sans-serif;color:#EAF0FF;line-height:1.5;min-height:100vh;overflow-x:hidden;position:relative}
+body:before{content:"";position:fixed;inset:0;z-index:-2;
+ background:radial-gradient(60% 45% at 85% 0%,rgba(43,91,255,.35),transparent 70%),
+ radial-gradient(50% 40% at 0% 35%,rgba(63,208,255,.14),transparent 70%),
+ radial-gradient(70% 50% at 50% 110%,rgba(43,91,255,.25),transparent 70%),var(--bg)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.5;
+ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+ background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%)}
+.aviso{background:#FFD45C;color:#0A1830;text-align:center;font-size:12px;padding:6px 12px;font-weight:600}
+header{display:flex;align-items:center;gap:10px;padding:18px 20px;max-width:620px;margin:0 auto}
+header svg{width:28px;height:28px}
+header b{font-weight:600;letter-spacing:.04em}
+main{max-width:620px;margin:0 auto;padding:6px 18px 40px}
+
+.hero{position:relative;padding:26px 0 30px}
+.orb{position:absolute;right:-30px;top:-10px;width:190px;height:190px;opacity:.9;pointer-events:none}
+.orb .ring{transform-origin:0 0;animation:gira 14s linear infinite}
+.orb .ring2{transform-origin:0 0;animation:gira 22s linear infinite reverse}
+@keyframes gira{to{transform:rotate(360deg)}}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cy);
+ border:1px solid rgba(63,208,255,.35);background:rgba(63,208,255,.07);border-radius:99px;padding:6px 12px;margin-bottom:18px}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy);animation:pulsa 1.8s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.3}}
+h1{font-size:clamp(30px,7.5vw,44px);line-height:1.08;letter-spacing:-.02em;font-weight:700;max-width:14ch;position:relative}
+.grad{background:linear-gradient(90deg,#fff,var(--c2) 45%,var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--s);margin-top:14px;font-size:16px;max-width:36ch}
+
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(160,185,255,.18);
+ border-radius:20px;padding:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);margin-bottom:16px;position:relative}
+.plano{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--k)}
+.preco{font-size:38px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.preco small{font-size:15px;font-weight:500;color:var(--k);margin-left:4px}
+.plano p{color:var(--s);font-size:14px;margin-top:6px}
+.plano .adic{color:var(--cy);font-weight:600;margin-top:4px}
+
+h2{font-size:18px;font-weight:600;margin-bottom:4px}
+.h2s{color:var(--k);font-size:14px;margin-bottom:16px}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.area{position:relative;display:flex;flex-direction:column;gap:6px;border:1px solid rgba(160,185,255,.18);border-radius:14px;padding:14px;cursor:pointer;
+ background:rgba(255,255,255,.02);transition:.2s;user-select:none}
+.area input{position:absolute;opacity:0}
+.area .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(43,91,255,.18);color:var(--c2)}
+.area .ic svg{width:17px;height:17px}
+.area b{font-weight:600;font-size:15px}
+.area .ok{position:absolute;right:12px;top:12px;width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(160,185,255,.35);display:grid;place-items:center}
+.area .ok svg{width:12px;height:12px;opacity:0}
+.area.sel{border-color:var(--c);background:linear-gradient(160deg,rgba(43,91,255,.28),rgba(63,208,255,.06));box-shadow:0 0 0 1px var(--c),0 10px 30px -10px rgba(43,91,255,.6)}
+.area.sel .ok{background:var(--c);border-color:var(--c)}
+.area.sel .ok svg{opacity:1}
+.area.sel .ic{background:var(--c);color:#fff}
+
+.linha{display:flex;justify-content:space-between;font-size:15px;color:var(--s);padding:5px 0}
+.linha.g{color:#fff;font-size:15px;border-top:1px solid rgba(160,185,255,.15);margin-top:8px;padding-top:14px}
+.big{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px}
+.big span:first-child{color:var(--s)}
+.big strong{font-size:30px;letter-spacing:-.02em}
+.bt{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:14px;padding:17px;margin-top:18px;
+ font:600 17px Inter,sans-serif;color:#fff;cursor:pointer;background:linear-gradient(90deg,var(--c),#4F7BFF,var(--c));background-size:200% 100%;
+ box-shadow:0 12px 36px -8px rgba(43,91,255,.75);animation:brilho 4s linear infinite}
+@keyframes brilho{to{background-position:-200% 0}}
+.bt[disabled]{cursor:not-allowed;opacity:.6}
+.seg{display:flex;justify-content:center;gap:8px;align-items:center;color:var(--k);font-size:13px;margin-top:12px}
+.seg svg{width:14px;height:14px}
+footer{text-align:center;font-size:12px;color:var(--k);padding:10px 18px 34px}
+.selo{display:block;line-height:1.45;margin-top:14px;padding:9px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(34,214,139,.18),rgba(34,214,139,.06));border:1px solid rgba(34,214,139,.45);color:#7CF2BE;font-size:14px;font-weight:600}
+.selo.impl{margin-top:10px;background:linear-gradient(90deg,rgba(63,208,255,.18),rgba(63,208,255,.05));border-color:rgba(63,208,255,.5);color:#8FE3FF}
+.formas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.forma{position:relative;display:flex;flex-direction:column;gap:4px;border:1px solid rgba(160,185,255,.18);border-radius:14px;padding:14px;cursor:pointer;background:rgba(255,255,255,.02)}
+.forma input{position:absolute;opacity:0}
+.forma b{font-size:15px}
+.forma span{font-size:12.5px;color:var(--k)}
+.forma .tg{font-style:normal;font-size:12px;font-weight:700;color:#7CF2BE;margin-top:4px}
+.forma .tg.cinza{color:var(--s)}
+.forma.sel{border-color:var(--c);background:linear-gradient(160deg,rgba(43,91,255,.28),rgba(63,208,255,.06));box-shadow:0 0 0 1px var(--c)}
+.area.off{opacity:.45;cursor:not-allowed}
+.selo s{color:var(--k);font-weight:500}
+.selo b{color:#fff}
+.area .hint{font-size:12px;color:var(--k);line-height:1.3}
+.area .hint em{font-style:normal;color:#7CF2BE;font-weight:600}
+.area.sel .hint{color:var(--s)}
+.up{display:none;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;border:1px dashed rgba(34,214,139,.6);background:rgba(34,214,139,.08);border-radius:16px;padding:16px;margin-bottom:16px}
+.up p{font-weight:600;font-size:15px;flex:1 1 220px}
+.up p span{color:#7CF2BE}
+.up button{border:0;border-radius:11px;padding:11px 14px;font:600 14px Inter,sans-serif;color:#05261A;background:#22D68B;cursor:pointer;box-shadow:0 8px 24px -8px rgba(34,214,139,.8)}
+.verde{color:#7CF2BE!important;font-weight:600}
+.big.g2{border-top:1px solid rgba(160,185,255,.15);margin-top:8px;padding-top:14px}
+.aceite{display:none;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;color:var(--s);cursor:pointer}
+.aceite input{width:18px;height:18px;margin-top:2px;accent-color:var(--c);flex:none}
+.aceite a{color:var(--c2)}
+.fid{margin-top:8px;font-size:13px;color:#FFD45C;text-align:center}
+.rec{color:var(--k);font-size:12.5px;text-align:center;margin-top:10px}
+.garantias{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.garantias div{display:flex;gap:10px;align-items:flex-start;border:1px solid rgba(160,185,255,.16);border-radius:12px;padding:12px;font-size:12.5px;color:var(--k)}
+.garantias svg{width:20px;height:20px;flex:none;color:#7CF2BE}
+.garantias b{display:block;color:#fff;font-size:13px;font-weight:600}
+@media(max-width:420px){.garantias{grid-template-columns:1fr}}
+.eco{display:none;margin-top:12px;text-align:center;padding:10px;border-radius:12px;background:rgba(34,214,139,.12);color:#7CF2BE;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="-110 -110 220 220" aria-hidden="true"><circle cx="-18" cy="18" r="76" fill="#fff"/><path fill="#2B5BFF" d="M-94.80 -31.82A100 100 0 1 1 31.82 94.80A91 91 0 1 0 -94.80 -31.82Z"/></svg>
+<b>ORBE ENTERPRISE</b>
+</header>
+<main>
+<section class="hero">
+<svg class="orb" viewBox="-110 -110 220 220" aria-hidden="true">
+<defs><radialGradient id="gl"><stop offset="0" stop-color="#2B5BFF" stop-opacity=".55"/><stop offset="1" stop-color="#2B5BFF" stop-opacity="0"/></radialGradient></defs>
+<circle r="105" fill="url(#gl)"/>
+<g class="ring"><circle r="92" fill="none" stroke="#6E8BFF" stroke-opacity=".35" stroke-dasharray="2 7"/><circle cx="92" r="4" fill="#3FD0FF"/></g>
+<g class="ring2"><circle r="70" fill="none" stroke="#3FD0FF" stroke-opacity=".25"/><circle cx="-70" r="3" fill="#fff"/></g>
+<circle cx="-10" cy="10" r="40" fill="#0A1830" stroke="#2B5BFF" stroke-opacity=".6"/>
+<path fill="#2B5BFF" d="M-50 -17A53 53 0 1 1 17 50A48 48 0 1 0 -50 -17Z"/>
+</svg>
+<span class="chip"><i></i>Agentes de IA</span>
+<h1>Força de trabalho digital de <span class="grad">padrão Enterprise</span>, sob demanda.</h1>
+<p class="sub">Um agente especializado, trabalhando com você e a sua equipe.</p>
+</section>
+
+<div class="glass plano">
+<div>
+<div class="lbl">Assinatura mensal · 1º agente</div>
+<div class="preco" id="p1"></div>
+<p>Cobrança recorrente no cartão, todo mês</p>
+<div class="selo" id="selo"></div>
+<div class="selo impl" id="impl"></div>
+</div>
+</div>
+
+<div class="glass">
+<h2>Um agente para cada área da empresa.</h2>
+<p class="h2s">Escolha as áreas. Cada área é um agente. Até 4 agentes por assinatura.</p>
+<div class="areas" id="areas">
+<label class="area sel"><input type="checkbox" checked><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l14-6v14L3 13z"/><path d="M7 13v5"/></svg></span><b>Marketing</b><span class="hint"></span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span></label>
+<label class="area"><input type="checkbox"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><b>Tráfego pago</b><span class="hint"></span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span></label>
+<label class="area"><input type="checkbox"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15v-3M12 15V9M17 15v-5"/></svg></span><b>Gestão e finanças</b><span class="hint"></span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span></label>
+<label class="area"><input type="checkbox"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span><b>Operação</b><span class="hint"></span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span></label>
+<label class="area"><input type="checkbox"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg></span><b>Equipe</b><span class="hint"></span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span></label>
+</div>
+</div>
+
+<div class="glass">
+<h2>Como você prefere pagar?</h2>
+
+<div class="formas">
+<label class="forma sel"><input type="radio" name="f" value="cartao" checked><b>Cartão · plano de 12 meses</b><span>Cobrança automática todo mês</span><em class="tg">Implantação grátis</em></label>
+<label class="forma"><input type="radio" name="f" value="pix"><b>Pix</b><span>Criação e implantação de agente de IA</span><em class="tg cinza">R$ 10.000</em></label>
+</div>
+</div>
+<div class="up" id="up"><p>Adicione mais um agente e ganhe <span>R$ 1.000 de desconto</span> nele.</p><button type="button" id="upbt"></button></div>
+<div class="glass">
+<div class="linha"><span>Agentes</span><span id="qt">1</span></div>
+<div class="linha"><span>Preço cheio</span><span id="cheio"></span></div>
+<div class="linha verde"><span>Implantação</span><span id="vimpl"></span></div>
+<div class="linha verde" id="ldesc"><span>Desconto nos agentes adicionais</span><span id="desc"></span></div>
+<div class="big g2"><span>Total por mês</span><strong id="pc"></strong></div>
+<div class="eco" id="eco"></div>
+<label class="aceite" id="aceite"><input type="checkbox" id="ok"><span>Li e aceito o <a id="contrato" target="_blank" rel="noopener">contrato</a></span></label>
+<button class="bt" id="bt" disabled>Contratar agora</button>
+<p class="rec" id="rec"></p>
+<p class="fid" id="fid">Plano de 12 meses</p>
+<div class="garantias">
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span><b>Ambiente seguro</b>Pagamento processado pelo Asaas</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>Garantia de 7 dias</b></span></div>
+</div>
+</div>
+</main>
+<footer>Orbe Enterprise · Somos uma empresa de solução em tecnologia!<br>Criado e desenvolvido por Orbe Enterprise · © 2026 Orbe Enterprise. Todos os direitos reservados.</footer>
+<script>
+// Valores: trocar só aqui. O desconto do adicional é a diferença entre os dois.
+const PRIMEIRO = 1997.77, ADICIONAL = 997.77;
+// Links de pagamento do Asaas por quantidade de agentes (o Pedro cria os de 2 a 5).
+const LINKS = {1: "https://www.asaas.com/000/c/mb4acywldsrn46ft", 2: "https://www.asaas.com/000/c/1b80fg68e46jymwo", 3: "https://www.asaas.com/000/c/lm7cprz76e5n7kau", 4: "https://www.asaas.com/000/c/99t9b0y5fba8lkas"};
+const LIGADO = true;
+// Contrato (PDF fixo). Com URL preenchida, o pagamento só libera com o aceite marcado.
+const CONTRATO_URL = "";
+// Pix: link da implantação (o Pedro cria). A mensalidade por Pix é transferência manual para a chave CNPJ, enviada depois do contato.
+const LINK_IMPLANTACAO_PIX = "https://www.asaas.com/000/c/ubv56hu553fq8bgc";
+// Implantação: cobrada na venda avulsa; zerada para quem assina o plano mensal.
+const IMPLANTACAO = 10000.00, MAX = 4;
+const DESC = Math.round((PRIMEIRO-ADICIONAL)*100)/100;
+const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const desc0 = brl(DESC).replace(',00','');
+const b0 = v => brl(v).replace(',00','');
+document.getElementById('p1').innerHTML=b0(PRIMEIRO)+'<small>/mês</small>';
+const areas=[...document.querySelectorAll('.area')];
+const nome=a=>a.querySelector('b').textContent;
+let ordem=areas.filter(a=>a.querySelector('input').checked);
+document.getElementById('selo').innerHTML='Agente adicional com '+desc0+' de desconto<br><span style="font-weight:500;color:var(--s)">de <s>'+b0(PRIMEIRO)+'</s> por </span><b>'+b0(ADICIONAL)+'/mês</b>';
+document.getElementById('impl').innerHTML='Implantação de <s>'+b0(IMPLANTACAO)+'</s> grátis no plano de 12 meses';
+document.querySelector('.up p span').textContent=desc0+' de desconto';
+function sugestao(){
+ const livres=areas.filter(a=>!a.querySelector('input').checked);
+ const mk=areas.find(a=>nome(a)==='Marketing'), tr=areas.find(a=>nome(a)==='Tráfego pago');
+ if(mk.querySelector('input').checked&&!tr.querySelector('input').checked) return tr;
+ return livres[0];
+}
+function upd(){
+ ordem=ordem.filter(a=>a.querySelector('input').checked);
+ areas.forEach(a=>{if(a.querySelector('input').checked&&!ordem.includes(a))ordem.push(a)});
+ if(!ordem.length){areas[0].querySelector('input').checked=true;return upd();}
+ const pix=document.querySelector('input[name=f]:checked').value==='pix';
+ document.querySelectorAll('.forma').forEach(f=>f.classList.toggle('sel',f.querySelector('input').checked));
+ const q=ordem.length, ad=q-1, mensal=PRIMEIRO+ad*ADICIONAL;
+ areas.forEach(a=>{
+  const on=a.querySelector('input').checked, h=a.querySelector('.hint');
+  const off=!on&&q>=MAX; a.querySelector('input').disabled=off; a.classList.toggle('off',off);
+  a.classList.toggle('sel',on);
+  if(off){h.textContent='Máximo de '+MAX+' agentes';return;}
+  h.innerHTML = !on ? '+ '+b0(ADICIONAL)+'/mês · <em>economize '+desc0+'/mês</em>'
+   : (a===ordem[0] ? '1º agente · '+b0(PRIMEIRO)+'/mês' : 'Adicional · '+b0(ADICIONAL)+'/mês');
+ });
+ document.getElementById('qt').textContent=q;
+ document.getElementById('fid').style.display=pix?'none':'block';
+ document.getElementById('vimpl').innerHTML= pix ? brl(IMPLANTACAO)+' no Pix' : '<s style="color:var(--k);font-weight:500">'+brl(IMPLANTACAO)+'</s>&nbsp; Grátis';
+ document.getElementById('vimpl').parentElement.classList.toggle('verde',!pix);
+
+ document.getElementById('cheio').textContent=q+' × '+brl(PRIMEIRO)+' = '+brl(q*PRIMEIRO)+'/mês';
+ document.getElementById('ldesc').style.display=ad?'flex':'none';
+ document.getElementById('desc').textContent='− '+brl(DESC)+(ad>1?' × '+ad:'')+'/mês';
+ document.getElementById('pc').textContent=brl(mensal);
+ const eco=document.getElementById('eco');
+ eco.style.display='block';
+ eco.textContent= pix ? 'No cartão, a implantação sai grátis: você economizaria '+b0(IMPLANTACAO) : (ad ? 'Você economiza '+brl(ad*DESC)+' por mês e '+b0(IMPLANTACAO)+' na implantação' : 'Implantação grátis: você economiza '+b0(IMPLANTACAO));
+ document.getElementById('rec').textContent= pix ? 'Criação e implantação de agente de IA: '+brl(IMPLANTACAO)+' no Pix.' : 'Cobrança recorrente de '+brl(mensal)+' no cartão, todo mês.';
+ const bt=document.getElementById('bt'); const alvo= pix ? LINK_IMPLANTACAO_PIX : LINKS[q]; bt.textContent= pix ? 'Pagar no Pix' : 'Contratar agora'; const aceito=!CONTRATO_URL||document.getElementById('ok').checked; bt.disabled=!(LIGADO&&alvo&&aceito); bt.onclick=()=>{if(LIGADO&&alvo&&aceito)location.href=alvo;};
+ const s=sugestao(), up=document.getElementById('up');
+ up.style.display=(q===1&&s)?'flex':'none';
+ if(s){document.getElementById('upbt').textContent='Adicionar '+nome(s)+' com desconto';document.getElementById('upbt').onclick=()=>{s.querySelector('input').checked=true;upd();};}
+}
+areas.forEach(a=>a.querySelector('input').addEventListener('change',upd));
+document.querySelectorAll('input[name=f]').forEach(i=>i.addEventListener('change',upd));
+if(CONTRATO_URL){document.getElementById('aceite').style.display='flex';document.getElementById('contrato').href=CONTRATO_URL;}
+document.getElementById('ok').addEventListener('change',upd);upd();
+</script>
+</body>
+</html>
