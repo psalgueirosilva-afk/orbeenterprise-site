@@ -147,7 +147,7 @@ footer{text-align:center;font-size:12px;color:var(--k);padding:10px 18px 34px}
 <h2>Um agente para cada área da empresa.</h2>
 <p class="h2s">Escolha as áreas. Cada área é um agente. Até 4 agentes por assinatura.</p>
 <div class="areas" id="areas">
-<label class="area sel"><input type="checkbox" checked><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l14-6v14L3 13z"/><path d="M7 13v5"/></svg></span><b>Marketing</b><span class="hint"></span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span></label>
+<label class="area"><input type="checkbox"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l14-6v14L3 13z"/><path d="M7 13v5"/></svg></span><b>Marketing</b><span class="hint"></span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span></label>
 <label class="area"><input type="checkbox"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><b>Tráfego pago</b><span class="hint"></span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span></label>
 <label class="area"><input type="checkbox"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15v-3M12 15V9M17 15v-5"/></svg></span><b>Gestão e finanças</b><span class="hint"></span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span></label>
 <label class="area"><input type="checkbox"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span><b>Operação</b><span class="hint"></span><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span></label>
@@ -214,16 +214,15 @@ function sugestao(){
 function upd(){
  ordem=ordem.filter(a=>a.querySelector('input').checked);
  areas.forEach(a=>{if(a.querySelector('input').checked&&!ordem.includes(a))ordem.push(a)});
- if(!ordem.length){areas[0].querySelector('input').checked=true;return upd();}
  const pix=document.querySelector('input[name=f]:checked').value==='pix';
  document.querySelectorAll('.forma').forEach(f=>f.classList.toggle('sel',f.querySelector('input').checked));
- const q=ordem.length, ad=q-1, mensal=PRIMEIRO+ad*ADICIONAL;
+ const q=ordem.length, ad=Math.max(q-1,0), mensal= q ? PRIMEIRO+ad*ADICIONAL : 0;
  areas.forEach(a=>{
   const on=a.querySelector('input').checked, h=a.querySelector('.hint');
   const off=!on&&q>=MAX; a.querySelector('input').disabled=off; a.classList.toggle('off',off);
   a.classList.toggle('sel',on);
   if(off){h.textContent='Máximo de '+MAX+' agentes';return;}
-  h.innerHTML = !on ? '+ '+b0(ADICIONAL)+'/mês · <em>economize '+desc0+'/mês</em>'
+  h.innerHTML = (!on&&!q) ? b0(PRIMEIRO)+'/mês' : !on ? '+ '+b0(ADICIONAL)+'/mês · <em>economize '+desc0+'/mês</em>'
    : (a===ordem[0] ? '1º agente · '+b0(PRIMEIRO)+'/mês' : 'Adicional · '+b0(ADICIONAL)+'/mês');
  });
  document.getElementById('qt').textContent=q;
@@ -239,7 +238,8 @@ function upd(){
  eco.style.display='block';
  eco.textContent= pix ? 'No cartão, a implantação sai grátis: você economizaria '+b0(IMPLANTACAO) : (ad ? 'Você economiza '+brl(ad*DESC)+' por mês e '+b0(IMPLANTACAO)+' na implantação' : 'Implantação grátis: você economiza '+b0(IMPLANTACAO));
  document.getElementById('rec').textContent= pix ? 'Criação e implantação de agente de IA: '+brl(IMPLANTACAO)+' no Pix.' : 'Cobrança recorrente de '+brl(mensal)+' no cartão, todo mês.';
- const bt=document.getElementById('bt'); const alvo= pix ? LINK_IMPLANTACAO_PIX : LINKS[q]; bt.textContent= pix ? 'Pagar no Pix' : 'Contratar agora'; const aceito=!CONTRATO_URL||document.getElementById('ok').checked; bt.disabled=!(LIGADO&&alvo&&aceito); bt.onclick=()=>{if(LIGADO&&alvo&&aceito)location.href=alvo;};
+ if(!q){eco.textContent='Escolha pelo menos uma área para continuar';}
+ const bt=document.getElementById('bt'); const alvo= !q ? '' : pix ? LINK_IMPLANTACAO_PIX : LINKS[q]; bt.textContent= !q ? 'Escolha uma área' : pix ? 'Pagar no Pix' : 'Contratar agora'; const aceito=!CONTRATO_URL||document.getElementById('ok').checked; bt.disabled=!(LIGADO&&alvo&&aceito); bt.onclick=()=>{if(LIGADO&&alvo&&aceito)location.href=alvo;};
  const s=sugestao(), up=document.getElementById('up');
  up.style.display=(q===1&&s)?'flex':'none';
  if(s){document.getElementById('upbt').textContent='Adicionar '+nome(s)+' com desconto';document.getElementById('upbt').onclick=()=>{s.querySelector('input').checked=true;upd();};}
